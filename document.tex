@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[top=1.25cm,bottom=1.25cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{eso-pic}
+\usepackage{tcolorbox}
+\csname tcbuselibrary\endcsname{skins,raster}
+\usepackage{pgffor}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Define card colors for each multiplication series
+% \definecolor{seriesTwo}{HTML}{FF56C9}
+% \definecolor{seriesThree}{HTML}{EF0078}
+% \definecolor{seriesFour}{HTML}{EA4927}
+% \definecolor{seriesFive}{HTML}{F79600}
+% \definecolor{seriesSix}{HTML}{FFC677}
+% \definecolor{seriesSeven}{HTML}{C1D269}
+% \definecolor{seriesEight}{HTML}{00AC54}
+% \definecolor{seriesNine}{HTML}{005E53}
+\definecolor{seriesTwo}{HTML}{269DD8}
+\definecolor{seriesThree}{HTML}{26D89D}
+\definecolor{seriesFour}{HTML}{26D826}
+\definecolor{seriesFive}{HTML}{9DD826}
+\definecolor{seriesSix}{HTML}{D89D26}
+\definecolor{seriesSeven}{HTML}{D82626}
+\definecolor{seriesEight}{HTML}{D8269D}
+\definecolor{seriesNine}{HTML}{6126D8}
+
+
+
+% Base style for every flash card
+\newlength{\cardheight}
+\setlength{\cardheight}{\dimexpr\textheight/5\relax}
+
+\newlength{\stripeheight}
+\setlength{\stripeheight}{5pt}
+\newlength{\stripeoffset}
+\setlength{\stripeoffset}{\dimexpr0.5\stripeheight - 0.1pt\relax}
+
+\newlength{\cutmarklength}
+\setlength{\cutmarklength}{0.3cm}
+\newlength{\cutmarkoffset}
+\setlength{\cutmarkoffset}{0.75cm}
+\newlength{\rowcutoffset}
+\setlength{\rowcutoffset}{0.5cm}
+\newlength{\contentleftmargin}
+\setlength{\contentleftmargin}{1.5cm}
+\newlength{\contentrightmargin}
+\setlength{\contentrightmargin}{1.5cm}
+\newlength{\contenttopmargin}
+\setlength{\contenttopmargin}{1.25cm}
+
+\newtcolorbox{cardbox}[1]{%
+  enhanced,
+  colback=white,
+  colframe=white,
+  boxrule=0pt,
+  arc=0pt,
+  auto outer arc,
+  width=\linewidth,
+  height=\cardheight,
+  halign=center,
+  valign=center,
+  fontupper=\Huge\bfseries,
+  top=6pt,
+  bottom=6pt,
+  left=6pt,
+  right=6pt,
+  overlay={
+    \draw[#1, line width=\stripeheight] ([yshift=-\stripeoffset]frame.north west) -- ([yshift=-\stripeoffset]frame.north east);
+    \draw[#1, line width=\stripeheight] ([yshift=\stripeoffset]frame.south west) -- ([yshift=\stripeoffset]frame.south east);
+  }
+}
+
+\newcommand{\SeriesFront}[2]{%
+  \begin{tcbraster}[
+    raster columns=2,
+    raster rows=5,
+    raster column skip=0pt,
+    raster row skip=0pt,
+    raster equal height=rows,
+    height=\textheight
+  ]
+    \foreach \i in {1,...,10}{%
+      \begin{cardbox}{#2}$\i\,\cdot\,#1$\end{cardbox}%
+    }
+  \end{tcbraster}%
+}
+
+\newcommand{\SeriesBack}[2]{%
+  \begin{tcbraster}[
+    raster columns=2,
+    raster rows=5,
+    raster column skip=0pt,
+    raster row skip=0pt,
+    raster equal height=rows,
+    height=\textheight
+  ]
+    \foreach \i in {1,...,10}{%
+      \pgfmathtruncatemacro{\result}{\i * #1}%
+      \begin{cardbox}{#2}$\result$\end{cardbox}%
+    }
+  \end{tcbraster}%
+}
+
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Vertical center cut marks (top & bottom)
+    \draw[line width=0.4pt] ($(current page.north)+(0,-\cutmarkoffset)$) -- ++(0,-\cutmarklength);
+    \draw[line width=0.4pt] ($(current page.south)+(0,\cutmarkoffset)$) -- ++(0,\cutmarklength);
+
+    % Horizontal row alignment marks on left & right margins
+    \foreach \i in {1,...,4}{%
+      \pgfmathsetlengthmacro{\rowshift}{\i*\cardheight}%
+      \draw[line width=0.4pt] ($(current page.north west)+(\contentleftmargin-\rowcutoffset,-\contenttopmargin-\rowshift)$) -- ++(\cutmarklength,0);
+      \draw[line width=0.4pt] ($(current page.north east)+(-\contentrightmargin+\rowcutoffset,-\contenttopmargin-\rowshift)$) -- ++(-\cutmarklength,0);
+    }
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+\SeriesFront{2}{seriesTwo}
+\newpage
+\SeriesBack{2}{seriesTwo}
+\newpage
+
+\SeriesFront{3}{seriesThree}
+\newpage
+\SeriesBack{3}{seriesThree}
+\newpage
+
+\SeriesFront{4}{seriesFour}
+\newpage
+\SeriesBack{4}{seriesFour}
+\newpage
+
+\SeriesFront{5}{seriesFive}
+\newpage
+\SeriesBack{5}{seriesFive}
+\newpage
+
+\SeriesFront{6}{seriesSix}
+\newpage
+\SeriesBack{6}{seriesSix}
+\newpage
+
+\SeriesFront{7}{seriesSeven}
+\newpage
+\SeriesBack{7}{seriesSeven}
+\newpage
+
+\SeriesFront{8}{seriesEight}
+\newpage
+\SeriesBack{8}{seriesEight}
+\newpage
+
+\SeriesFront{9}{seriesNine}
+\newpage
+\SeriesBack{9}{seriesNine}
+
+\end{document}
