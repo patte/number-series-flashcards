@@ -10,7 +10,7 @@
 
 % Toggle whether the top stripe shows the partner's color or matches the card color
 \newif\ifusepartnerstripe
-\usepartnerstripetrue % set to \usepartnerstripefalse to use a single color on both stripes
+\usepartnerstripefalse % set to \usepartnerstripefalse to use a single color on both stripes
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -125,9 +125,10 @@
     raster equal height=rows,
     height=\textheight
   ]
-    \foreach \i in {1,...,10}{%
-      \pgfmathtruncatemacro{\result}{\i * #1}%
-      \begin{cardbox}{#2}{\SeriesColor{\i}}$\result$\end{cardbox}%
+    \foreach \slot in {1,...,10}{%
+      \pgfmathtruncatemacro{\cardindex}{ifthenelse(mod(\slot,2)==1,\slot+1,\slot-1)}%
+      \pgfmathtruncatemacro{\result}{\cardindex * #1}%
+      \begin{cardbox}{#2}{\SeriesColor{\cardindex}}$\result$\end{cardbox}%
     }
   \end{tcbraster}%
 }
