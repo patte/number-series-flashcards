@@ -8,6 +8,10 @@
 \usepackage{pgffor}
 \usepackage{xcolor}
 
+% Toggle whether the top stripe shows the partner's color or matches the card color
+\newif\ifusepartnerstripe
+\usepartnerstripetrue % set to \usepartnerstripefalse to use a single color on both stripes
+
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -21,6 +25,7 @@
 % \definecolor{seriesSeven}{HTML}{C1D269}
 % \definecolor{seriesEight}{HTML}{00AC54}
 % \definecolor{seriesNine}{HTML}{005E53}
+\definecolor{seriesOne}{HTML}{174D73}
 \definecolor{seriesTwo}{HTML}{269DD8}
 \definecolor{seriesThree}{HTML}{26D89D}
 \definecolor{seriesFour}{HTML}{26D826}
@@ -29,6 +34,22 @@
 \definecolor{seriesSeven}{HTML}{D82626}
 \definecolor{seriesEight}{HTML}{D8269D}
 \definecolor{seriesNine}{HTML}{6126D8}
+\definecolor{seriesTen}{HTML}{9B26D8}
+\newcommand{\SeriesColor}[1]{%
+  \ifcase#1
+    seriesOne% 0 (unused)
+  \or seriesOne% 1
+  \or seriesTwo% 2
+  \or seriesThree% 3
+  \or seriesFour% 4
+  \or seriesFive% 5
+  \or seriesSix% 6
+  \or seriesSeven% 7
+  \or seriesEight% 8
+  \or seriesNine% 9
+  \or seriesTen% 10
+  \else seriesTen% fallback
+  \fi}
 
 
 
@@ -37,9 +58,9 @@
 \setlength{\cardheight}{\dimexpr\textheight/5\relax}
 
 \newlength{\stripeheight}
-\setlength{\stripeheight}{5pt}
+\setlength{\stripeheight}{8pt}
 \newlength{\stripeoffset}
-\setlength{\stripeoffset}{\dimexpr0.5\stripeheight - 0.1pt\relax}
+\setlength{\stripeoffset}{\dimexpr0.5\stripeheight + 0.5pt\relax}
 
 \newlength{\cutmarklength}
 \setlength{\cutmarklength}{0.3cm}
@@ -54,11 +75,11 @@
 \newlength{\contenttopmargin}
 \setlength{\contenttopmargin}{1.25cm}
 
-\newtcolorbox{cardbox}[1]{%
+\newtcolorbox{cardbox}[2]{%
   enhanced,
   colback=white,
-  colframe=white,
-  boxrule=0pt,
+  colframe=lightgray,
+  boxrule=0.5pt,
   arc=0pt,
   auto outer arc,
   width=\linewidth,
@@ -71,7 +92,11 @@
   left=6pt,
   right=6pt,
   overlay={
-    \draw[#1, line width=\stripeheight] ([yshift=-\stripeoffset]frame.north west) -- ([yshift=-\stripeoffset]frame.north east);
+    \ifusepartnerstripe
+      \draw[#2, line width=\stripeheight] ([yshift=-\stripeoffset]frame.north west) -- ([yshift=-\stripeoffset]frame.north east);
+    \else
+      \draw[#1, line width=\stripeheight] ([yshift=-\stripeoffset]frame.north west) -- ([yshift=-\stripeoffset]frame.north east);
+    \fi
     \draw[#1, line width=\stripeheight] ([yshift=\stripeoffset]frame.south west) -- ([yshift=\stripeoffset]frame.south east);
   }
 }
@@ -86,7 +111,7 @@
     height=\textheight
   ]
     \foreach \i in {1,...,10}{%
-      \begin{cardbox}{#2}$\i\,\cdot\,#1$\end{cardbox}%
+      \begin{cardbox}{#2}{\SeriesColor{\i}}$\i\,\cdot\,#1$\end{cardbox}%
     }
   \end{tcbraster}%
 }
@@ -102,12 +127,12 @@
   ]
     \foreach \i in {1,...,10}{%
       \pgfmathtruncatemacro{\result}{\i * #1}%
-      \begin{cardbox}{#2}$\result$\end{cardbox}%
+      \begin{cardbox}{#2}{\SeriesColor{\i}}$\result$\end{cardbox}%
     }
   \end{tcbraster}%
 }
 
-\AddToShipoutPictureBG*{%
+\AddToShipoutPictureBG{%
   \begin{tikzpicture}[remember picture,overlay]
     % Vertical center cut marks (top & bottom)
     \draw[line width=0.4pt] ($(current page.north)+(0,-\cutmarkoffset)$) -- ++(0,-\cutmarklength);
