@@ -8,20 +8,20 @@
 \usepackage{pgffor}
 \usepackage{xcolor}
 
-% Toggle whether the top stripe shows the partner's color or matches the card color
+% Toggle whether the top stripe shows the partner's color or matches the card color (e.g. 2*7 and 7*2)
 \newif\ifusepartnerstripe
-\usepartnerstripefalse % set to \usepartnerstripefalse to use a single color on both stripes
+\usepartnerstripefalse
 
 % Toggle for cut marks
 \newif\ifshowcutmarks
-\showcutmarkstrue % set to \showcutmarksfalse to disable cut marks
+\showcutmarkstrue
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
 % Define card colors for each multiplication series
-\definecolor{seriesOne}{HTML}{000000} % unused
+\definecolor{seriesOne}{HTML}{4a97ff} % unused
 \definecolor{seriesTwo}{HTML}{CD66FF}
 \definecolor{seriesThree}{HTML}{FF6599}
 % \definecolor{seriesFour}{HTML}{FF0000}
