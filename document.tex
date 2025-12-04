@@ -35,6 +35,9 @@
 \definecolor{seriesEight}{HTML}{D8269D}
 \definecolor{seriesNine}{HTML}{6126D8}
 \definecolor{seriesTen}{HTML}{9B26D8}
+\definecolor{seriesEleven}{HTML}{D826FF}
+\definecolor{seriesTwelve}{HTML}{26A3FF}
+\definecolor{seriesThirteen}{HTML}{26FFD8}
 \newcommand{\SeriesColor}[1]{%
   \ifcase#1
     seriesOne% 0 (unused)
@@ -48,6 +51,9 @@
   \or seriesEight% 8
   \or seriesNine% 9
   \or seriesTen% 10
+  \or seriesEleven% 11
+  \or seriesTwelve% 12
+  \or seriesThirteen% 13
   \else seriesTen% fallback
   \fi}
 
@@ -188,5 +194,20 @@
 \SeriesFront{9}{seriesNine}
 \newpage
 \SeriesBack{9}{seriesNine}
+
+\newpage
+\SeriesFront{11}{seriesEleven}
+\newpage
+\SeriesBack{11}{seriesEleven}
+\newpage
+
+\SeriesFront{12}{seriesTwelve}
+\newpage
+\SeriesBack{12}{seriesTwelve}
+\newpage
+
+\SeriesFront{13}{seriesThirteen}
+\newpage
+\SeriesBack{13}{seriesThirteen}
 
 \end{document}
