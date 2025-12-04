@@ -25,19 +25,31 @@
 % \definecolor{seriesSeven}{HTML}{C1D269}
 % \definecolor{seriesEight}{HTML}{00AC54}
 % \definecolor{seriesNine}{HTML}{005E53}
-\definecolor{seriesOne}{HTML}{174D73}
-\definecolor{seriesTwo}{HTML}{269DD8}
-\definecolor{seriesThree}{HTML}{26D89D}
-\definecolor{seriesFour}{HTML}{26D826}
-\definecolor{seriesFive}{HTML}{9DD826}
-\definecolor{seriesSix}{HTML}{D89D26}
-\definecolor{seriesSeven}{HTML}{D82626}
-\definecolor{seriesEight}{HTML}{D8269D}
-\definecolor{seriesNine}{HTML}{6126D8}
-\definecolor{seriesTen}{HTML}{9B26D8}
-\definecolor{seriesEleven}{HTML}{D826FF}
-\definecolor{seriesTwelve}{HTML}{26A3FF}
-\definecolor{seriesThirteen}{HTML}{26FFD8}
+\definecolor{seriesOne}{HTML}{000000} % unused
+\definecolor{seriesTwo}{HTML}{CD66FF}
+\definecolor{seriesThree}{HTML}{FF6599}
+% \definecolor{seriesFour}{HTML}{FF0000}
+\definecolor{seriesFive}{HTML}{ff9c1f}
+% \definecolor{seriesSix}{HTML}{FFFF00}
+\definecolor{seriesSeven}{HTML}{008E00}
+% \definecolor{seriesEight}{HTML}{00C0C0}
+% \definecolor{seriesNine}{HTML}{400098}
+% \definecolor{seriesTen}{HTML}{8E008E}
+\definecolor{seriesEleven}{HTML}{006CFF}
+\definecolor{seriesTwelve}{HTML}{ab1fff}
+\definecolor{seriesThirteen}{HTML}{e40067}
+
+
+% show relationships:
+\colorlet{seriesFour}{seriesTwo!70!black}
+\colorlet{seriesEight}{seriesTwo!50!black}
+
+\colorlet{seriesSix}{seriesThree!70!black}
+\colorlet{seriesNine}{seriesThree!50!black}
+
+\colorlet{seriesTen}{seriesFive!80!black}
+
+
 \newcommand{\SeriesColor}[1]{%
   \ifcase#1
     seriesOne% 0 (unused)
@@ -194,6 +206,12 @@
 \SeriesFront{9}{seriesNine}
 \newpage
 \SeriesBack{9}{seriesNine}
+
+\newpage
+\SeriesFront{10}{seriesTen}
+\newpage
+\SeriesBack{10}{seriesTen}
+\newpage
 
 \newpage
 \SeriesFront{11}{seriesEleven}
