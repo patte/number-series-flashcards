@@ -12,6 +12,10 @@
 \newif\ifusepartnerstripe
 \usepartnerstripefalse % set to \usepartnerstripefalse to use a single color on both stripes
 
+% Toggle for cut marks
+\newif\ifshowcutmarks
+\showcutmarkstrue % set to \showcutmarksfalse to disable cut marks
+
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
@@ -70,7 +74,13 @@
 \newlength{\stripeheight}
 \setlength{\stripeheight}{10pt}
 \newlength{\stripeoffset}
-\setlength{\stripeoffset}{\dimexpr0.5\stripeheight + 0.5pt\relax}
+\setlength{\stripeoffset}{
+  \ifshowcutmarks
+    \dimexpr0.5\stripeheight + 0.5pt\relax
+  \else
+    0.5\stripeheight
+  \fi
+}
 
 \newlength{\cutmarklength}
 \setlength{\cutmarklength}{0.3cm}
@@ -85,11 +95,28 @@
 \newlength{\contenttopmargin}
 \setlength{\contenttopmargin}{1.25cm}
 
+\newlength{\boxrule}
+\setlength{\boxrule}{
+  \ifshowcutmarks
+    0.5pt
+  \else
+    0.0pt
+  \fi
+}
+
+\newcommand{\cardframecolor}{%
+  \ifshowcutmarks
+    lightgray%
+  \else
+    white%
+  \fi
+}
+
 \newtcolorbox{cardbox}[2]{%
   enhanced,
   colback=white,
-  colframe=lightgray,
-  boxrule=0.5pt,
+  colframe=\cardframecolor,
+  boxrule=\boxrule,
   arc=0pt,
   auto outer arc,
   width=\linewidth,
